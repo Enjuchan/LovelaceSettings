@@ -8,6 +8,17 @@ Versioning follows [Semantic Versioning](https://semver.org):
 
 ---
 
+## 1.6.0
+
+### Changed
+
+- The plugin has moved and is now called
+  [Lewdelle Settings](https://github.com/Lewdelle/Lewdelle-Settings). A notice
+  in Discord links to the new page until you close it. This is the last
+  version in this repository.
+
+---
+
 ## 1.5.0
 
 ### Added

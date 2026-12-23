@@ -1,7 +1,7 @@
 /**
  * @name LovelaceSettings
  * @author Enju
- * @version 1.5.0
+ * @version 1.6.0
  * @description Settings interface for the Lovelace theme. Toggle features and adjust colours without editing CSS.
  * @source https://github.com/Enjuchan/LovelaceSettings/blob/main/LovelaceSettings.plugin.js
  * @updateUrl https://raw.githubusercontent.com/Enjuchan/LovelaceSettings/main/LovelaceSettings.plugin.js
@@ -1162,7 +1162,29 @@ module.exports = meta => {
     instance?.forceUpdate?.();
   }
 
+  const NEW_HOME = 'https://github.com/Lewdelle/Lewdelle-Settings#installation';
+  let closeMovedNotice = null;
+
+  function showMovedNotice() {
+    if (Data.load(meta.slug, 'movedNoticeDone') || BdApi.Plugins.get('Lewdelle Settings')) return;
+    const button = (label, action) => ({
+      label,
+      onClick: close => {
+        Data.save(meta.slug, 'movedNoticeDone', true);
+        action?.();
+        close?.();
+      }
+    });
+    closeMovedNotice = UI.showNotice(
+      'Lovelace is now Lewdelle Theme. Install the new theme and Lewdelle Settings, your settings are taken over.', {
+        type: 'info',
+        buttons: [button('Show me how', () => window.open(NEW_HOME, '_blank')), button('Not interested')]
+      });
+  }
+
   function start() {
+    showMovedNotice();
+
     /* Bewusst VOR dem try: scheitert der Rest, ist die Update-Pruefung erst
        recht interessant - womoeglich behebt die neue Fassung genau das. */
     updateTimer = setTimeout(() => { pruefeAufUpdates(); }, UPDATE_VERZOEGERUNG);
@@ -1213,6 +1235,8 @@ module.exports = meta => {
     /* Sonst schlaegt die Pruefung noch zu, nachdem das Plugin aus ist. */
     clearTimeout(updateTimer);
     updateTimer = null;
+    closeMovedNotice?.();
+    closeMovedNotice = null;
 
     Patcher.unpatchAll(meta.slug);
     /* Beide Stylesheets entfernen. Ohne das blieben die Variablen gesetzt und
